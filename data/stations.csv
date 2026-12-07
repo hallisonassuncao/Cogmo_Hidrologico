@@ -2,3 +2,6 @@ id,name,river,municipality
 EST-01,Estação Aurora,Rio Aurora,Vila Aurora
 EST-02,Estação Vale Verde,Rio Verde,Vale Verde
 EST-03,Estação Campo Alto,Rio do Campo,Campo Alto
+EST-04,Estação Serra Azul,Rio Azul,Serra Azul
+EST-05,Estação Pedra Clara,Rio Claro,Pedra Clara
+EST-06,Estação Foz do Norte,Rio Norte,Foz do Norte

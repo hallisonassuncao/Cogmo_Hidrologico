@@ -22,6 +22,9 @@ STATIONS = [
     {"id": "EST-01", "name": "Estação Aurora", "river": "Rio Aurora", "municipality": "Vila Aurora"},
     {"id": "EST-02", "name": "Estação Vale Verde", "river": "Rio Verde", "municipality": "Vale Verde"},
     {"id": "EST-03", "name": "Estação Campo Alto", "river": "Rio do Campo", "municipality": "Campo Alto"},
+    {"id": "EST-04", "name": "Estação Serra Azul", "river": "Rio Azul", "municipality": "Serra Azul"},
+    {"id": "EST-05", "name": "Estação Pedra Clara", "river": "Rio Claro", "municipality": "Pedra Clara"},
+    {"id": "EST-06", "name": "Estação Foz do Norte", "river": "Rio Norte", "municipality": "Foz do Norte"},
 ]
 
 HOURS_BACK = 72  # 73 pontos por estação/métrica (índices 0..72)
