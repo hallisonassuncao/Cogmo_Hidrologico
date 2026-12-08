@@ -2,6 +2,7 @@ id,name,river,municipality
 EST-01,Estação Aurora,Rio Aurora,Vila Aurora
 EST-02,Estação Vale Verde,Rio Verde,Vale Verde
 EST-03,Estação Campo Alto,Rio do Campo,Campo Alto
+<<<<<<< HEAD
 EST-04,Estação Santa Clara,Rio Santa Clara,Santa Clara
 EST-05,Estação Boa Vista,Rio Boa Vista,Boa Vista
 EST-06,Estação Serra Azul,Rio Azul,Serra Azul
@@ -19,3 +20,8 @@ EST-17,Estação Serra Dourada,Rio Dourado,Serra Dourada
 EST-18,Estação Vale do Sol,Rio do Sol,Vale do Sol
 EST-19,Estação Porto Seguro,Rio das Palmeiras,Porto Seguro
 EST-20,Estação Água Limpa,Rio Água Limpa,Água Limpa
+=======
+EST-04,Estação Serra Azul,Rio Azul,Serra Azul
+EST-05,Estação Pedra Clara,Rio Claro,Pedra Clara
+EST-06,Estação Foz do Norte,Rio Norte,Foz do Norte
+>>>>>>> e8a5ff3160c371dba1cae3173ed8abbf8c68ef06

@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # Sistema de Monitoramento Hidrológico — Desafio COGMO (Python + Django)
+=======
+# Sistema de Monitoramento Hidrológico — Desafio COGMO 
+>>>>>>> e8a5ff3160c371dba1cae3173ed8abbf8c68ef06
 
 API REST didática que expõe **estações fictícias** e **observações sintéticas** de nível de rio (m) e chuva (mm/h).
 Versão em **Python + Django REST Framework** do desafio originalmente proposto em Node.js/Express/SQLite.
@@ -223,3 +227,15 @@ erDiagram
 - **UTC e unidades:** `TIME_ZONE = "UTC"`; a unidade é definida pela métrica (`level`→`m`, `rain`→`mm/h`).
 - **CORS** liberado para `localhost:5173`, para integrar o frontend React (`VITE_API_MODE=real`).
 - Fora do escopo: previsão por IA, autenticação, sensores reais, deploy.
+<<<<<<< HEAD
+=======
+  
+
+## 👥 Autoria
+
+- Autor: Hallison
+- Projeto: Desafio COGMO
+- Área: Desenvolvimento de Software BackEnd - Python com Django
+- Instituição: Instituto Federal de Brasília (IFB)
+  
+>>>>>>> e8a5ff3160c371dba1cae3173ed8abbf8c68ef06

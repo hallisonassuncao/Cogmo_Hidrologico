@@ -22,6 +22,7 @@ STATIONS = [
     {"id": "EST-01", "name": "Estação Aurora", "river": "Rio Aurora", "municipality": "Vila Aurora"},
     {"id": "EST-02", "name": "Estação Vale Verde", "river": "Rio Verde", "municipality": "Vale Verde"},
     {"id": "EST-03", "name": "Estação Campo Alto", "river": "Rio do Campo", "municipality": "Campo Alto"},
+<<<<<<< HEAD
     {"id": "EST-04", "name": "Estação Santa Clara", "river": "Rio Santa Clara", "municipality": "Santa Clara"},
     {"id": "EST-05", "name": "Estação Boa Vista", "river": "Rio Boa Vista", "municipality": "Boa Vista"},
     {"id": "EST-06", "name": "Estação Serra Azul", "river": "Rio Azul", "municipality": "Serra Azul"},
@@ -39,6 +40,11 @@ STATIONS = [
     {"id": "EST-18", "name": "Estação Vale do Sol", "river": "Rio do Sol", "municipality": "Vale do Sol"},
     {"id": "EST-19", "name": "Estação Porto Seguro", "river": "Rio das Palmeiras", "municipality": "Porto Seguro"},
     {"id": "EST-20", "name": "Estação Água Limpa", "river": "Rio Água Limpa", "municipality": "Água Limpa"},
+=======
+    {"id": "EST-04", "name": "Estação Serra Azul", "river": "Rio Azul", "municipality": "Serra Azul"},
+    {"id": "EST-05", "name": "Estação Pedra Clara", "river": "Rio Claro", "municipality": "Pedra Clara"},
+    {"id": "EST-06", "name": "Estação Foz do Norte", "river": "Rio Norte", "municipality": "Foz do Norte"},
+>>>>>>> e8a5ff3160c371dba1cae3173ed8abbf8c68ef06
 ]
 
 HOURS_BACK = 72  # 73 pontos por estação/métrica (índices 0..72)

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 .venv/
 venv/
 __pycache__/
@@ -5,3 +6,13 @@ __pycache__/
 .env
 .vscode/
 *.log
+=======
+__pycache__/
+*.pyc
+.venv/
+venv/
+db.sqlite3
+.env
+.idea/
+.vscode/
+>>>>>>> e8a5ff3160c371dba1cae3173ed8abbf8c68ef06
