@@ -128,17 +128,9 @@ Antes de executar o projeto, instale:
 
 ## 💻 Instalação e execução
 
-### 1. Clonar o repositório
+### 1. Configurar o backend — Windows
 
-```bash
-git clone https://github.com/hallisonassuncao/cogmo_hidrologico.git
-```
-
-```bash
-cd cogmo_hidrologico
-```
-
-### 2. Configurar o backend — Windows
+Abra o terminal na raiz do projeto, onde está localizado o arquivo `manage.py`.
 
 Crie o ambiente virtual:
 
@@ -186,7 +178,7 @@ Backend disponível em:
 
 http://localhost:8000
 
-### 3. Configurar o backend — Linux/macOS
+### 2. Configurar o backend — Linux/macOS
 
 ```bash
 python3 -m venv .venv
@@ -199,7 +191,7 @@ python manage.py load_observations
 python manage.py runserver
 ```
 
-### 4. Configurar o frontend
+### 3. Configurar o frontend
 
 Abra um segundo terminal:
 
@@ -213,6 +205,7 @@ Frontend disponível em:
 
 http://localhost:5173
 
+> [!IMPORTANT]
 > O backend e o frontend devem permanecer em execução simultaneamente, em terminais separados.
 
 ---
