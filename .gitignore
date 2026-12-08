@@ -1,18 +1,20 @@
-<<<<<<< HEAD
+# Ambientes virtuais
 .venv/
 venv/
+
+# Arquivos Python
 __pycache__/
 *.pyc
-.env
-.vscode/
-*.log
-=======
-__pycache__/
-*.pyc
-.venv/
-venv/
+
+# Banco de dados local
 db.sqlite3
+
+# Variáveis de ambiente
 .env
-.idea/
+
+# Editores de código
 .vscode/
->>>>>>> e8a5ff3160c371dba1cae3173ed8abbf8c68ef06
+.idea/
+
+# Arquivos de log
+*.log
