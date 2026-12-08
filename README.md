@@ -514,9 +514,6 @@ Essas funcionalidades representam possibilidades de evolução e não fazem part
 - **Projeto:** Desafio COGMO
 - **Área:** Desenvolvimento de Software Full Stack
 - **Instituição:** Instituto Federal de Brasília (IFB)
-- **Backend:** Python e Django REST Framework
-- **Frontend:** React e Vite
-- **Banco de dados:** SQLite
 
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/hallisonassuncao)
 
