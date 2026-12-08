@@ -1,86 +1,194 @@
-<<<<<<< HEAD
-# Sistema de Monitoramento Hidrológico — Desafio COGMO (Python + Django)
-=======
-# Sistema de Monitoramento Hidrológico — Desafio COGMO 
->>>>>>> e8a5ff3160c371dba1cae3173ed8abbf8c68ef06
+# 🌊 Sistema de Monitoramento Hidrológico — Desafio COGMO
 
-API REST didática que expõe **estações fictícias** e **observações sintéticas** de nível de rio (m) e chuva (mm/h).
-Versão em **Python + Django REST Framework** do desafio originalmente proposto em Node.js/Express/SQLite.
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![SQLite](https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 
-> ⚠️ **Dados simulados.** Nada aqui descreve rios reais nem pode embasar alertas ou decisões.
-> Toda resposta da API traz `"simulated": true` e um `disclaimer`.
+## 📋 Sobre o projeto
 
-## Início rápido
+Sistema de monitoramento hidrológico desenvolvido para o Desafio COGMO, utilizando uma arquitetura Full Stack com Python, Django REST Framework e React.
 
-Com o backend já configurado (veja [Como executar](#como-executar)), suba os dois lados em terminais separados:
+A aplicação disponibiliza uma API REST para consulta de estações fictícias e observações sintéticas de nível dos rios (m) e intensidade de chuva (mm/h).
 
-```powershell
-# Terminal 1 — na raiz do projeto (onde está o manage.py)
-python manage.py runserver
+O projeto é uma adaptação do desafio originalmente proposto em Node.js, Express e SQLite.
 
-# Terminal 2 — front-end
-cd front
-npm install
-npm run dev
-```
+> [!WARNING]
+> Os dados apresentados são exclusivamente simulados para fins educacionais. Não representam rios reais e não devem ser utilizados para alertas ou tomadas de decisões.
+>
+> Todas as respostas da API incluem `"simulated": true` e um `disclaimer`.
 
-Abra `http://localhost:5173`.
+---
 
-## Funcionalidades
+## 🎯 Objetivos
 
-- `scripts/seed.py`: adaptação do `seed.js` para Python puro; gera `data/stations.csv` e `data/observations.csv`.
-- Comando `load_observations`: carrega os CSVs no SQLite **sem duplicar linhas** (pode ser executado várias vezes).
-- API REST com listagem, resumo e série histórica (janela de 1 a 72 horas).
-- Documentação interativa com **drf-spectacular** (Swagger UI e Redoc).
-- Validação de estação/métrica/janela, erros HTTP padronizados, horários em UTC (ISO 8601), sem preencher lacunas.
+- Monitorar estações hidrológicas simuladas.
+- Consultar níveis dos rios e intensidade das chuvas.
+- Disponibilizar séries históricas de observações.
+- Integrar uma API REST com uma interface web.
+- Aplicar boas práticas de desenvolvimento de software.
+- Garantir a integridade e a consistência dos dados.
 
-## Estrutura
+---
 
-```
+## 🚀 Funcionalidades
+
+- Cadastro simulado de estações hidrológicas.
+- Listagem de estações de monitoramento.
+- Consulta das últimas observações registradas.
+- Histórico de nível dos rios e intensidade das chuvas.
+- Janelas de consulta entre 1 e 72 horas.
+- Dashboard interativo desenvolvido em React.
+- Geração automática de dados sintéticos em CSV.
+- Importação de dados sem duplicação de registros.
+- Validação de parâmetros da API.
+- Tratamento padronizado de erros HTTP.
+- Documentação interativa com Swagger UI e Redoc.
+- Testes automatizados.
+
+---
+
+## 🛠️ Tecnologias utilizadas
+
+| Tecnologia | Finalidade |
+|---|---|
+| Python | Linguagem principal do backend |
+| Django | Framework de desenvolvimento web |
+| Django REST Framework | Desenvolvimento da API REST |
+| React | Desenvolvimento da interface |
+| Vite | Ambiente de desenvolvimento frontend |
+| JavaScript | Interatividade da aplicação |
+| HTML5 | Estrutura da interface |
+| CSS3 | Estilização da aplicação |
+| SQLite | Banco de dados relacional |
+| Swagger UI | Documentação interativa |
+| Redoc | Documentação da API |
+| Git e GitHub | Controle de versão |
+
+---
+
+## 📂 Estrutura do projeto
+
+```text
 cogmo_hidrologico/
-├── config/                 # settings, urls, wsgi/asgi
-├── monitoring/             # app principal
-│   ├── models.py           # Station, Observation
-│   ├── services.py         # regras de negócio e carga de CSV
-│   ├── serializers.py      # validação de entrada e formato de resposta
-│   ├── views.py / urls.py  # rotas (controllers)
-│   ├── exceptions.py       # formato padrão de erro
-│   ├── migrations/         # scripts de migração
-│   ├── management/commands/load_observations.py
+│
+├── config/
+│   ├── settings.py
+│   ├── urls.py
+│   ├── wsgi.py
+│   └── asgi.py
+│
+├── monitoring/
+│   ├── migrations/
+│   ├── management/
+│   │   └── commands/
+│   │       └── load_observations.py
+│   ├── models.py
+│   ├── services.py
+│   ├── serializers.py
+│   ├── views.py
+│   ├── urls.py
+│   ├── exceptions.py
 │   └── tests.py
-├── scripts/seed.py         # seed.js adaptado -> CSV
-├── data/                   # stations.csv e observations.csv gerados
-├── front/                  # painel React + Vite (veja front/README.md)
-├── docs/MER_DER.md         # modelo de dados (MER + DER)
+│
+├── scripts/
+│   └── seed.py
+│
+├── data/
+│   ├── stations.csv
+│   └── observations.csv
+│
+├── front/
+│   └── README.md
+│
+├── docs/
+│   └── MER_DER.md
+│
+├── .env.example
+├── .gitignore
 ├── requirements.txt
-└── manage.py
+├── manage.py
+└── README.md
 ```
 
-## Como executar
+---
 
-Requisitos: **Python 3.10+** e **Node 18+** (apenas para o front-end).
-O projeto usa **dois terminais**: um para o backend (raiz do projeto, onde está o `manage.py`) e outro para o front (`front/`).
+## ⚙️ Pré-requisitos
 
-### Backend (Django) — Terminal 1
+Antes de executar o projeto, instale:
 
-**Windows (PowerShell)**
+- Python 3.10 ou superior.
+- Node.js em versão compatível com o Vite instalado.
+- npm.
+- Git.
+- Visual Studio Code (recomendado).
 
-```powershell
-cd C:\caminho\para\cogmo_hidrologico        # pasta que contém manage.py
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1                 # se bloquear: Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-pip install -r requirements.txt
+---
 
-python scripts/seed.py                         # gera data/stations.csv e data/observations.csv
-python manage.py migrate                       # cria o banco SQLite
-python manage.py load_observations             # carrega os CSVs (pode repetir, não duplica)
-python manage.py runserver                     # http://localhost:8000
+## 💻 Instalação e execução
+
+### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/hallisonassuncao/cogmo_hidrologico.git
 ```
-
-**Linux/macOS**
 
 ```bash
 cd cogmo_hidrologico
+```
+
+### 2. Configurar o backend — Windows
+
+Crie o ambiente virtual:
+
+```powershell
+python -m venv .venv
+```
+
+Ative o ambiente virtual:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Instale as dependências:
+
+```powershell
+pip install -r requirements.txt
+```
+
+Gere os dados simulados:
+
+```powershell
+python scripts/seed.py
+```
+
+Execute as migrações:
+
+```powershell
+python manage.py migrate
+```
+
+Carregue as observações no banco de dados:
+
+```powershell
+python manage.py load_observations
+```
+
+Inicie o servidor:
+
+```powershell
+python manage.py runserver
+```
+
+Backend disponível em:
+
+http://localhost:8000
+
+### 3. Configurar o backend — Linux/macOS
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -91,151 +199,344 @@ python manage.py load_observations
 python manage.py runserver
 ```
 
-Links úteis: API `http://localhost:8000/api/` · Swagger `http://localhost:8000/api/docs/` ·
-Redoc `http://localhost:8000/api/redoc/` · Schema OpenAPI `http://localhost:8000/api/schema/`.
+### 4. Configurar o frontend
 
-Testes: `python manage.py test`
-
-Configuração opcional por variáveis de ambiente (ver `.env.example`): `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`,
-`DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS`. Os padrões já funcionam localmente.
-
-### Front-end (React + Vite) — Terminal 2
-
-Com o backend rodando, abra **outro terminal**:
+Abra um segundo terminal:
 
 ```powershell
 cd front
 npm install
-npm run dev                                    # http://localhost:5173
-```
-
-O Vite encaminha `/api` para `http://localhost:8000`. Detalhes, modo mock e estrutura em [`front/README.md`](front/README.md).
-
-Modo mock (sem backend): `$env:VITE_API_MODE="mock"; npm run dev` (PowerShell) ou `VITE_API_MODE=mock npm run dev` (Linux/macOS).
-Estados de demonstração no mock: `?cenario=espera`, `?cenario=erro`, `?cenario=vazio`.
-
-> A janela de consulta é relativa ao **instante atual**. Se o seed foi gerado há mais de 72 h, as séries virão vazias:
-> rode `python scripts/seed.py` e `python manage.py load_observations` novamente (nada é duplicado).
-> Para um CSV reproduzível: `python scripts/seed.py --end 2026-12-07T10:00:00Z`.
-
-### Quais terminais devem ficar abertos
-
-Para usar o sistema, **dois terminais ficam abertos e rodando ao mesmo tempo**. Não feche nem digite outros comandos neles:
-
-| Terminal | Pasta | Comando | Deve mostrar |
-|---|---|---|---|
-| Backend | raiz do projeto (onde está o `manage.py`) | `.\.venv\Scripts\Activate.ps1` e `python manage.py runserver` | `Starting development server at http://127.0.0.1:8000/` |
-| Front-end | `front/` | `npm run dev` | `VITE ... ready` e `Local: http://localhost:5173/` |
-
-Se precisar rodar outros comandos (por exemplo `python scripts/seed.py` ou `python manage.py load_observations`), abra um **terceiro terminal** na raiz do projeto.
-
-Para retomar depois de fechar tudo:
-
-```powershell
-# Terminal 1 (backend)
-cd C:\caminho\para\cogmo_hidrologico
-.\.venv\Scripts\Activate.ps1
-python manage.py runserver
-
-# Terminal 2 (front-end)
-cd C:\caminho\para\cogmo_hidrologico\front
 npm run dev
 ```
 
-## Solução de problemas
+Frontend disponível em:
 
-| Sintoma | Causa provável e solução |
+http://localhost:5173
+
+> O backend e o frontend devem permanecer em execução simultaneamente, em terminais separados.
+
+---
+
+## 🖥️ Ambiente de execução
+
+| Serviço | Endereço |
 |---|---|
-| `can't open file '...\manage.py'` | Você está na pasta errada. Os comandos Python rodam na **raiz** (onde está o `manage.py`); `npm` roda dentro de `front/`. |
-| Navegador mostra `ERR_CONNECTION_REFUSED` em `localhost:5173` | O servidor do front não está rodando (terminal fechado ou interrompido). Entre em `front/` e rode `npm run dev`; recarregue a página quando aparecer `Local: http://localhost:5173/`. Se o erro for em `localhost:8000`, o backend é que está parado: rode `python manage.py runserver` na raiz. |
-| Front mostra "A API respondeu com erro 500" | Banco sem tabelas/dados. Na raiz: `python manage.py migrate`, `python scripts/seed.py`, `python manage.py load_observations`, reinicie o `runserver`. Veja o erro completo em `http://localhost:8000/api/stations`. |
-| Front mostra "Não foi possível conectar à API" | O `runserver` não está ativo em `localhost:8000`. |
-| Gráficos vazios | Dados com mais de 72 h: rode o seed e a carga novamente. |
-| Redoc/Swagger em branco | Rode `pip install -r requirements.txt` (inclui `drf-spectacular-sidecar`, que serve os arquivos localmente) e reinicie o servidor. |
-| `Activate.ps1` bloqueado | `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` e ative o ambiente novamente. |
+| Frontend | http://localhost:5173 |
+| Backend | http://localhost:8000 |
+| API REST | http://localhost:8000/api/ |
+| Swagger UI | http://localhost:8000/api/docs/ |
+| Redoc | http://localhost:8000/api/redoc/ |
+| OpenAPI Schema | http://localhost:8000/api/schema/ |
 
-## Contrato da API
+---
 
-| Método | Rota | Descrição |
+## 📡 Endpoints da API
+
+| Método | Endpoint | Descrição |
 |---|---|---|
-| GET | `/api/stations` | Lista as estações |
-| GET | `/api/stations/{id}/summary` | Local e últimas leituras de nível e chuva |
-| GET | `/api/stations/{id}/series?metric=level&hours=24` | Histórico de nível (m) |
-| GET | `/api/stations/{id}/series?metric=rain&hours=24` | Histórico de chuva (mm/h) |
+| GET | `/api/stations` | Lista todas as estações |
+| GET | `/api/stations/{id}/summary` | Resumo da estação |
+| GET | `/api/stations/{id}/series?metric=level&hours=24` | Histórico de nível do rio |
+| GET | `/api/stations/{id}/series?metric=rain&hours=24` | Histórico de chuva |
 
-Parâmetros de `series`: `metric` (obrigatório: `level` ou `rain`) e `hours` (1 a 72, padrão 24).
+### Parâmetros de consulta
 
-### Exemplos
+| Parâmetro | Descrição |
+|---|---|
+| `id` | Identificador da estação |
+| `metric` | Métrica: `level` ou `rain` |
+| `hours` | Janela entre 1 e 72 horas, padrão 24 |
+
+### Exemplo de requisição
 
 ```http
 GET /api/stations/EST-02/summary
 ```
+
+### Exemplo de resposta
+
 ```json
 {
   "simulated": true,
-  "disclaimer": "Dados simulados para fins didáticos. ...",
-  "station": {"id": "EST-02", "name": "Estação Vale Verde", "river": "Rio Verde", "municipality": "Vale Verde"},
+  "disclaimer": "Dados simulados para fins didáticos.",
+  "station": {
+    "id": "EST-02",
+    "name": "Estação Vale Verde",
+    "river": "Rio Verde",
+    "municipality": "Vale Verde"
+  },
   "latest": {
-    "level": {"value": 1.31, "unit": "m", "observed_at": "2026-12-07T11:00:00Z"},
-    "rain":  {"value": 0.0,  "unit": "mm/h", "observed_at": "2026-12-07T11:00:00Z"}
+    "level": {
+      "value": 1.31,
+      "unit": "m",
+      "observed_at": "2026-12-07T11:00:00Z"
+    },
+    "rain": {
+      "value": 0.0,
+      "unit": "mm/h",
+      "observed_at": "2026-12-07T11:00:00Z"
+    }
   }
 }
 ```
 
+### Consulta de série histórica
+
 ```http
 GET /api/stations/EST-01/series?metric=rain&hours=6
 ```
-```json
-{
-  "simulated": true, "disclaimer": "...",
-  "station_id": "EST-01", "metric": "rain", "unit": "mm/h", "hours": 6,
-  "start": "2026-12-07T05:54:20Z", "end": "2026-12-07T11:54:20Z", "count": 6,
-  "points": [{"observed_at": "2026-12-07T06:00:00Z", "value": 0.0}, "..."]
-}
-```
 
-### Erros
+### Códigos HTTP
 
-| Situação | HTTP |
+| Código | Descrição |
 |---|---|
-| Estação inexistente | 404 |
-| `metric` ausente/inválida, `hours` fora de 1–72 ou não numérico | 400 |
-| Estação sem leituras na janela | 200 com `points: []` (lacunas **não** são inventadas) |
+| 200 | Requisição realizada com sucesso |
+| 400 | Parâmetros inválidos |
+| 404 | Estação não encontrada |
+| 500 | Erro interno do servidor |
 
-```json
-{"simulated": true, "disclaimer": "...",
- "error": {"status": 400, "code": "invalid", "message": "Parâmetros inválidos.",
-           "details": {"metric": ["\"wind\" não é uma escolha válida."]}}}
+Quando não existem observações na janela solicitada, a API retorna HTTP 200 com `points: []`, sem inventar registros para preencher lacunas.
+
+---
+
+## 🌎 Estações de monitoramento
+
+O sistema utiliza estações fictícias para simular diferentes condições hidrológicas.
+
+A lista de estações é definida no arquivo:
+
+```text
+scripts/seed.py
 ```
 
-## Modelo de dados
+As estações possuem os seguintes atributos:
 
-Detalhes (MER + DER, regras de integridade) em [`docs/MER_DER.md`](docs/MER_DER.md).
+- Identificador único.
+- Nome da estação.
+- Nome do rio.
+- Município.
+- Observações de nível e chuva associadas.
+
+Para atualizar as estações e gerar novas observações:
+
+```powershell
+python scripts/seed.py
+python manage.py load_observations
+```
+
+A importação pode ser executada diversas vezes sem duplicar registros existentes.
+
+---
+
+## 🗄️ Banco de dados
+
+O projeto utiliza SQLite integrado ao ORM do Django.
+
+### Diagrama Entidade-Relacionamento (DER)
 
 ```mermaid
 erDiagram
     STATION ||--o{ OBSERVATION : registra
-    STATION { varchar id PK  varchar name  varchar river  varchar municipality }
-    OBSERVATION { bigint id PK  varchar station_id FK  varchar metric  datetime observed_at  float value  varchar unit  varchar source }
+
+    STATION {
+        varchar id PK
+        varchar name
+        varchar river
+        varchar municipality
+    }
+
+    OBSERVATION {
+        bigint id PK
+        varchar station_id FK
+        varchar metric
+        datetime observed_at
+        float value
+        varchar unit
+        varchar source
+    }
 ```
 
-## Decisões de projeto
+### Regras de integridade
 
-- **SQLite** (como no desafio original), via ORM do Django — consultas sempre parametrizadas.
-- **Seed repetível:** `UNIQUE (station, metric, observed_at)` + `bulk_create(ignore_conflicts=True)`.
-- **Camadas:** views finas → `services.py` (regras e consultas) → models; serializers validam a entrada.
-- **UTC e unidades:** `TIME_ZONE = "UTC"`; a unidade é definida pela métrica (`level`→`m`, `rain`→`mm/h`).
-- **CORS** liberado para `localhost:5173`, para integrar o frontend React (`VITE_API_MODE=real`).
-- Fora do escopo: previsão por IA, autenticação, sensores reais, deploy.
-<<<<<<< HEAD
-=======
-  
+- Cada estação possui um identificador único.
+- Uma estação pode possuir várias observações.
+- Cada observação pertence a uma estação.
+- As observações utilizam horários em UTC.
+- Os registros não são duplicados.
+- As unidades de medida são definidas pela métrica.
+- Nível dos rios: metros (m).
+- Intensidade da chuva: milímetros por hora (mm/h).
 
-## 👥 Autoria
+Mais detalhes em [MER e DER](docs/MER_DER.md).
 
-- Autor: Hallison
-- Projeto: Desafio COGMO
-- Área: Desenvolvimento de Software BackEnd - Python com Django
-- Instituição: Instituto Federal de Brasília (IFB)
-  
->>>>>>> e8a5ff3160c371dba1cae3173ed8abbf8c68ef06
+---
+
+## 🏗️ Arquitetura do sistema
+
+```mermaid
+flowchart LR
+    A[Usuário] --> B[Frontend React]
+    B --> C[API REST Django]
+    C --> D[Services]
+    D --> E[ORM Django]
+    E --> F[(SQLite)]
+    G[Seed Python] --> H[Arquivos CSV]
+    H --> I[Load Observations]
+    I --> F
+```
+
+A aplicação utiliza separação de responsabilidades entre interface, API, regras de negócio e persistência de dados.
+
+---
+
+## 🧪 Testes automatizados
+
+Para executar os testes:
+
+```powershell
+python manage.py test
+```
+
+Os testes auxiliam na validação das funcionalidades, das regras de negócio e do comportamento da API.
+
+---
+
+## 🔐 Configurações de ambiente
+
+As configurações opcionais estão disponíveis no arquivo `.env.example`.
+
+| Variável | Finalidade |
+|---|---|
+| `DJANGO_SECRET_KEY` | Chave secreta do Django |
+| `DJANGO_DEBUG` | Modo de depuração |
+| `DJANGO_ALLOWED_HOSTS` | Hosts permitidos |
+| `CORS_ALLOWED_ORIGINS` | Origens autorizadas |
+
+O arquivo `.env` não deve ser enviado ao GitHub.
+
+---
+
+## 🎮 Modo de demonstração
+
+O frontend possui um modo mock que permite executar a interface sem o backend.
+
+### Windows
+
+```powershell
+cd front
+$env:VITE_API_MODE="mock"
+npm run dev
+```
+
+### Linux/macOS
+
+```bash
+cd front
+VITE_API_MODE=mock npm run dev
+```
+
+Cenários disponíveis:
+
+- `?cenario=espera`
+- `?cenario=erro`
+- `?cenario=vazio`
+
+Para utilizar a API real, configure `VITE_API_MODE=real`.
+
+---
+
+## 🔄 Atualização dos dados
+
+As consultas históricas são relativas ao instante atual.
+
+Caso os dados tenham sido gerados há mais de 72 horas, os gráficos poderão ficar vazios.
+
+Para atualizar:
+
+```powershell
+python scripts/seed.py
+python manage.py load_observations
+```
+
+Para gerar dados com uma data específica:
+
+```powershell
+python scripts/seed.py --end 2026-12-07T10:00:00Z
+```
+
+---
+
+## 🔧 Solução de problemas
+
+| Problema | Solução |
+|---|---|
+| `manage.py` não encontrado | Execute os comandos na raiz do projeto |
+| Frontend não abre | Execute `npm run dev` na pasta `front` |
+| Backend não abre | Execute `python manage.py runserver` |
+| API retorna erro 500 | Execute as migrações e carregue os dados |
+| Gráficos vazios | Gere e importe novas observações |
+| Swagger ou Redoc em branco | Reinstale as dependências do backend |
+| Ambiente virtual bloqueado | Ajuste a política de execução do PowerShell |
+
+Caso o PowerShell bloqueie a ativação do ambiente virtual:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+---
+
+## 📐 Decisões de projeto
+
+- Utilização do SQLite para facilitar a execução local.
+- ORM do Django para consultas parametrizadas.
+- Separação de responsabilidades entre models, services, serializers e views.
+- Controle de duplicidade com restrição de unicidade.
+- Importação eficiente utilizando `bulk_create(ignore_conflicts=True)`.
+- Padronização de horários em UTC e ISO 8601.
+- Integração entre frontend e backend por meio de API REST.
+- Configuração de CORS para comunicação local.
+- Documentação automatizada com OpenAPI.
+
+---
+
+## 📈 Melhorias futuras
+
+- Integração com sensores hidrológicos reais.
+- Autenticação e autorização de usuários.
+- Sistema de alertas hidrológicos.
+- Mapas interativos e geolocalização.
+- Integração com PostgreSQL.
+- Containerização com Docker.
+- Implantação em ambiente de produção.
+- Modelos de inteligência artificial para análise preditiva.
+
+Essas funcionalidades representam possibilidades de evolução e não fazem parte do escopo atual.
+
+---
+
+## 👨‍💻 Autoria
+
+- **Autor:** Hallison Assunção
+- **Projeto:** Desafio COGMO
+- **Área:** Desenvolvimento de Software Full Stack
+- **Instituição:** Instituto Federal de Brasília (IFB)
+- **Backend:** Python e Django REST Framework
+- **Frontend:** React e Vite
+- **Banco de dados:** SQLite
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/hallisonassuncao)
+
+---
+
+<p align="center">
+  <strong>Instituto Federal de Brasília — IFB</strong>
+</p>
+
+<p align="center">
+  Desenvolvido para fins acadêmicos e educacionais.
+</p>
+
+<p align="center">
+  🌊 Tecnologia, inovação e monitoramento hidrológico.
+</p>
